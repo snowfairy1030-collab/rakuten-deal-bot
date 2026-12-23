@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC＆ガジェットお得速報｜高還元・セール厳選まとめ</title>
+  <meta name="description" content="充電器・SSD・キーボード・イヤホン・モニターなど、レビュー高評価かつポイント高還元のPC周辺機器＆ガジェットだけをAIが毎日厳選してご紹介します。">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --deal-badge: #dc2626;
+      --highlight: #eff6ff;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 28px 16px 24px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      letter-spacing: 0.02em;
+    }
+    header p {
+      margin: 0 auto 12px;
+      max-width: 680px;
+      font-size: 0.92rem;
+      opacity: 0.95;
+    }
+    .updated-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .pr-bar {
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 8px 16px;
+    }
+    main {
+      max-width: 1120px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+    .card.hidden { display: none; }
+    .card-media {
+      position: relative;
+      height: 210px;
+      background: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-media img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      padding: 12px;
+    }
+    .img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+    }
+    .placeholder-icon { font-size: 3rem; }
+    .placeholder-text { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; margin-top: 4px; }
+    .badge-rate {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--deal-badge);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(220,38,38,0.3);
+    }
+    .badge-cat {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(31,41,55,0.82);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .shop-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .review { color: #d97706; font-weight: 700; }
+    .review small { color: var(--muted); font-weight: 400; }
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+    .card-title a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .card-title a:hover { color: var(--accent); text-decoration: underline; }
+    .price-box {
+      background: var(--highlight);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .price-main {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .effective-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .effective-price {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .price-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .price-sub strong { color: var(--deal-badge); }
+    .summary-list {
+      margin: 0 0 12px;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: #374151;
+    }
+    .summary-list li { margin-bottom: 4px; }
+    .recommended-for {
+      font-size: 0.8rem;
+      background: #f3f4f6;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      color: #374151;
+    }
+    .recommended-for span { font-weight: 700; }
+    .cta-btn {
+      margin-top: auto;
+      display: block;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 14px;
+      border-radius: 10px;
+      transition: background 0.15s ease;
+    }
+    .cta-btn:hover { background: var(--accent-dark); }
+    footer {
+      text-align: center;
+      padding: 24px 16px 40px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    footer a { color: var(--muted); }
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+    }
+    .event-banner {
+      max-width: 900px;
+      margin: 14px auto 0;
+      padding: 10px 16px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PC＆ガジェットお得速報</h1>
+    <p>充電器・SSD・キーボード・イヤホン・モニターなど、レビュー高評価かつポイント高還元のPC周辺機器＆ガジェットだけをAIが毎日厳選してご紹介します。</p>
+    
+    <span class="updated-badge">🕒 2026年12月23日 20:36 更新</span>
+  </header>
+  <div class="pr-bar">※当サイトは楽天アフィリエイト等のプログラムに参加しており、適格販売により収入を得ています（PR）。価格やポイント還元率は取得時点の情報のため、最新情報はリンク先でご確認ください。</div>
+
+  <main>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">すべて (6)</button><button class="filter-btn" data-filter="charging">🔋 充電・バッテリー (2)</button><button class="filter-btn" data-filter="desk">⌨️ キーボード・マウス・デスク (1)</button><button class="filter-btn" data-filter="storage">💾 SSD・ストレージ・通信 (1)</button><button class="filter-btn" data-filter="audio_display">🎧 イヤホン・モニター・周辺機器 (2)</button>
+    </div>
+    <section class="grid" id="deal-grid">
+      
+    <article class="card" data-category="charging">
+      <div class="card-media">
+        <span class="badge-rate">20%還元</span>
+        <span class="badge-cat">🔋 充電・バッテリー</span>
+        <a href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="img-placeholder"><span class="placeholder-icon">🔋</span><span class="placeholder-text">DEMO IMAGE</span></div>
+        </a>
+      </div>
+      <div class="card-body">
+        <div class="shop-row">
+          <span class="shop-name">アンカー・ダイレクト楽天市場店</span>
+          <span class="review">★4.74 <small>(420件)</small></span>
+        </div>
+        <h2 class="card-title" title="【ポイント20%還元】Anker Prime Power Bank 9600mAh 65W プラグ一体型 モバイルバッテリー USB-C 急速充電">
+          <a href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">Anker Prime Power Bank 9600mAh 65W</a>
+        </h2>
+        <div class="price-box">
+          <div class="price-main">
+            <span class="effective-label">実質</span>
+            <span class="effective-price">¥11,992</span>
+          </div>
+          <div class="price-sub">
+            販売価格 ¥14,990 ／ <strong>+2,998pt還元</strong>
+          </div>
+        </div>
+        <ul class="summary-list"><li>ポイント20%還元で実質約11,992円とかなりおトク！</li><li>コンセント一体型かつ最大65W出力でノートPCも急速充電可能</li><li>レビュー高評価4.74（420件超）で安心して買える定番モデル</li></ul>
+        <div class="recommended-for"><span>👤 こんな人におすすめ：</span>外出先でもノートPCを急速充電したいミニマリスト</div>
+        <a class="cta-btn" href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">
+          楽天市場で詳細を見る（PR）→
+        </a>
+      </div>
+    </article>
+    
+
+    <article class="card" data-category="charging">
+      <div class="card-media">
+        <span class="badge-rate">15%還元</span>
+        <span class="badge-cat">🔋 充電・バッテリー</span>
+        <a href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="img-placeholder"><span class="placeholder-icon">🔋</span><span class="placeholder-text">DEMO IMAGE</span></div>
+        </a>
+      </div>
+      <div class="card-body">
+        <div class="shop-row">
+          <span class="shop-name">CIO楽天市場店</span>
+          <span class="review">★4.68 <small>(890件)</small></span>
+        </div>
+        <h2 class="card-title" title="【スーパーDEAL 15%ポイントバック】CIO NovaPort TRIO II 67W 3ポート GaN 急速充電器 USB-C 超小型">
+          <a href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">CIO NovaPort TRIO II 67W</a>
+        </h2>
+        <div class="price-box">
+          <div class="price-main">
+            <span class="effective-label">実質</span>
+            <span class="effective-price">¥5,593</span>
+          </div>
+          <div class="price-sub">
+            販売価格 ¥6,580 ／ <strong>+987pt還元</strong>
+          </div>
+        </div>
+        <ul class="summary-list"><li>スーパーDEAL15%還元で実質約5,593円とお得</li><li>卵サイズで3ポート最大67W出力、自動電力振り分け対応</li><li>レビュー高評価★4.68でカフェ作業や出張に最適の定番器</li></ul>
+        <div class="recommended-for"><span>👤 こんな人におすすめ：</span>カフェや出張で荷物を減らしたい人</div>
+        <a class="cta-btn" href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">
+          楽天市場で詳細を見る（PR）→
+        </a>
+      </div>
+    </article>
+    
+
+    <article class="card" data-category="desk">
+      <div class="card-media">
+        <span class="badge-rate">15%還元</span>
+        <span class="badge-cat">⌨️ キーボード・マウス・デスク</span>
+        <a href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="img-placeholder"><span class="placeholder-icon">⌨️</span><span class="placeholder-text">DEMO IMAGE</span></div>
+        </a>
+      </div>
+      <div class="card-body">
+        <div class="shop-row">
+          <span class="shop-name">ロジクール 公式ストア</span>
+          <span class="review">★4.79 <small>(1,150件)</small></span>
+        </div>
+        <h2 class="card-title" title="【ポイント15倍】ロジクール MX MASTER 3S ワイヤレスマウス 静音 8000DPI Bluetooth Logi Bolt対応">
+          <a href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">ロジクール MX MASTER 3S（静音ハイエンドマウス）</a>
+        </h2>
+        <div class="price-box">
+          <div class="price-main">
+            <span class="effective-label">実質</span>
+            <span class="effective-price">¥14,399</span>
+          </div>
+          <div class="price-sub">
+            販売価格 ¥16,940 ／ <strong>+2,541pt還元</strong>
+          </div>
+        </div>
+        <ul class="summary-list"><li>ポイント15倍還元で実質約14,399円（約2,541pt獲得）</li><li>静音クリック＆電磁気スクロールで作業効率が大幅アップ</li><li>レビュー評価4.8近くと大人気。定番のハイエンドモデル</li></ul>
+        <div class="recommended-for"><span>👤 こんな人におすすめ：</span>長時間のデスクワークで作業効率を上げたい人に</div>
+        <a class="cta-btn" href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">
+          楽天市場で詳細を見る（PR）→
+        </a>
+      </div>
+    </article>
+    
+
+    <article class="card" data-category="storage">
+      <div class="card-media">
+        <span class="badge-rate">20%還元</span>
+        <span class="badge-cat">💾 SSD・ストレージ・通信</span>
+        <a href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="img-placeholder"><span class="placeholder-icon">💾</span><span class="placeholder-text">DEMO IMAGE</span></div>
+        </a>
+      </div>
+      <div class="card-body">
+        <div class="shop-row">
+          <span class="shop-name">バッファローダイレクト</span>
+          <span class="review">★4.65 <small>(2,310件)</small></span>
+        </div>
+        <h2 class="card-title" title="【スーパーDEAL 20%ポイントバック】バッファロー 外付けSSD 1TB スティック型 USB3.2 Gen2 小型 PS5/PC対応">
+          <a href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">バッファロー スティック型外付けSSD 1TB</a>
+        </h2>
+        <div class="price-box">
+          <div class="price-main">
+            <span class="effective-label">実質</span>
+            <span class="effective-price">¥11,184</span>
+          </div>
+          <div class="price-sub">
+            販売価格 ¥13,980 ／ <strong>+2,796pt還元</strong>
+          </div>
+        </div>
+        <ul class="summary-list"><li>スーパーDEAL20%還元で実質約11,184円のお得価格</li><li>ケーブル不要で直挿しできる超小型。読み込み最大600MB/s</li><li>レビュー高評価★4.65（2,310件）で安心の定番モデル</li></ul>
+        <div class="recommended-for"><span>👤 こんな人におすすめ：</span>PCやPS5の容量不足を手軽に解消したい人</div>
+        <a class="cta-btn" href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">
+          楽天市場で詳細を見る（PR）→
+        </a>
+      </div>
+    </article>
+    
+
+    <article class="card" data-category="audio_display">
+      <div class="card-media">
+        <span class="badge-rate">20%還元</span>
+        <span class="badge-cat">🎧 イヤホン・モニター・周辺機器</span>
+        <a href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="img-placeholder"><span class="placeholder-icon">🎧</span><span class="placeholder-text">DEMO IMAGE</span></div>
+        </a>
+      </div>
+      <div class="card-body">
+        <div class="shop-row">
+          <span class="shop-name">アンカー・ダイレクト楽天市場店</span>
+          <span class="review">★4.71 <small>(1,840件)</small></span>
+        </div>
+        <h2 class="card-title" title="【ポイント20%還元】Anker Soundcore Liberty 4 NC ワイヤレスイヤホン ウルトラノイズキャンセリング3.0 最大50時間再生">
+          <a href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">Anker Liberty 4 NC ポイント20%還元</a>
+        </h2>
+        <div class="price-box">
+          <div class="price-main">
+            <span class="effective-label">実質</span>
+            <span class="effective-price">¥10,392</span>
+          </div>
+          <div class="price-sub">
+            販売価格 ¥12,990 ／ <strong>+2,598pt還元</strong>
+          </div>
+        </div>
+        <ul class="summary-list"><li>ポイント20%還元で実質約10,392円の圧倒的にお得な価格</li><li>ウルトラノイズキャンセリング3.0とLDAC対応で高音質</li><li>評価★4.71（1840件超）の安心できるコスパ最強モデル</li></ul>
+        <div class="recommended-for"><span>👤 こんな人におすすめ：</span>コスパ重視でノイキャン付きイヤホンを探している方</div>
+        <a class="cta-btn" href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">
+          楽天市場で詳細を見る（PR）→
+        </a>
+      </div>
+    </article>
+    
+
+    <article class="card" data-category="audio_display">
+      <div class="card-media">
+        <span class="badge-rate">15%還元</span>
+        <span class="badge-cat">🎧 イヤホン・モニター・周辺機器</span>
+        <a href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">
+          <div class="img-placeholder"><span class="placeholder-icon">🎧</span><span class="placeholder-text">DEMO IMAGE</span></div>
+        </a>
+      </div>
+      <div class="card-body">
+        <div class="shop-row">
+          <span class="shop-name">PC周辺機器ダイレクト</span>
+          <span class="review">★4.56 <small>(640件)</small></span>
+        </div>
+        <h2 class="card-title" title="【スーパーDEAL 15%ポイントバック】15.6インチ モバイルモニター フルHD IPS 非光沢 USB-Cケーブル1本接続 薄型軽量">
+          <a href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">PC周辺機器ダイレクト 15.6型モバイルモニター</a>
+        </h2>
+        <div class="price-box">
+          <div class="price-main">
+            <span class="effective-label">実質</span>
+            <span class="effective-price">¥13,430</span>
+          </div>
+          <div class="price-sub">
+            販売価格 ¥15,800 ／ <strong>+2,370pt還元</strong>
+          </div>
+        </div>
+        <ul class="summary-list"><li>スーパーDEALで15%還元、実質約13,430円でお得</li><li>USB-Cケーブル1本で給電と映像出力ができカフェ作業に最適</li><li>レビュー評価4.56（640件）と実績十分の安心モデル</li></ul>
+        <div class="recommended-for"><span>👤 こんな人におすすめ：</span>カフェやテレワークでデュアル画面を構築したい人</div>
+        <a class="cta-btn" href="https://www.rakuten.co.jp/" target="_blank" rel="noopener noreferrer sponsored">
+          楽天市場で詳細を見る（PR）→
+        </a>
+      </div>
+    </article>
+    
+    </section>
+  </main>
+
+  <footer>
+    <p>Supported by <a href="https://developers.rakuten.com/" target="_blank" rel="noopener noreferrer">Rakuten Developers</a></p>
+    <p>&copy; 2026 PC＆ガジェットお得速報</p>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
